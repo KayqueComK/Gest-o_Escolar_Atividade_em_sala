@@ -3,11 +3,19 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { AuthProvider, useAuth } from './contexts/AuthContext'
 import AcessoNegadoPage from './pages/AcessoNegadoPage'
+import AdminAlunosPage from './pages/AdminAlunosPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
+import AdminTurmasPage from './pages/AdminTurmasPage'
+import AdminVinculosPage from './pages/AdminVinculosPage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ProfessorChamadaPage from './pages/ProfessorChamadaPage'
 import ProfessorDashboardPage from './pages/ProfessorDashboardPage'
+import ProfessorMensagensPage from './pages/ProfessorMensagensPage'
+import ProfessorOcorrenciasPage from './pages/ProfessorOcorrenciasPage'
 import ResponsavelDashboardPage from './pages/ResponsavelDashboardPage'
+import ResponsavelMensagensPage from './pages/ResponsavelMensagensPage'
+import ResponsavelOcorrenciasPage from './pages/ResponsavelOcorrenciasPage'
 import RotaAdmin from './routes/RotaAdmin'
 import RotaPerfil from './routes/RotaPerfil'
 import RotaPrivada from './routes/RotaPrivada'
@@ -65,16 +73,24 @@ export default function App() {
                 {/* Área exclusiva do Administrador */}
                 <Route element={<RotaAdmin />}>
                   <Route path="/admin" element={<AdminDashboardPage />} />
+                  <Route path="/admin/alunos" element={<AdminAlunosPage />} />
+                  <Route path="/admin/turmas" element={<AdminTurmasPage />} />
+                  <Route path="/admin/vinculos" element={<AdminVinculosPage />} />
                 </Route>
 
                 {/* Área exclusiva do Professor */}
                 <Route element={<RotaPerfil perfisPermitidos={['professor']} />}>
                   <Route path="/professor" element={<ProfessorDashboardPage />} />
+                  <Route path="/professor/chamada" element={<ProfessorChamadaPage />} />
+                  <Route path="/professor/ocorrencias" element={<ProfessorOcorrenciasPage />} />
+                  <Route path="/professor/mensagens" element={<ProfessorMensagensPage />} />
                 </Route>
 
                 {/* Área exclusiva do Responsável */}
                 <Route element={<RotaPerfil perfisPermitidos={['responsavel']} />}>
                   <Route path="/responsavel" element={<ResponsavelDashboardPage />} />
+                  <Route path="/responsavel/ocorrencias" element={<ResponsavelOcorrenciasPage />} />
+                  <Route path="/responsavel/mensagens" element={<ResponsavelMensagensPage />} />
                 </Route>
               </Route>
             </Route>

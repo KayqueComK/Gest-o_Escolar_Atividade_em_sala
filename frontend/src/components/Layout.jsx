@@ -5,13 +5,21 @@ import { useAuth } from '../contexts/AuthContext'
 // Mapa de navegação por perfil. Cada perfil vê apenas suas rotas autorizadas.
 const MENU_POR_PERFIL = {
   admin: [
-    { to: '/admin', label: 'Painel Administrativo' },
+    { to: '/admin', label: 'Painel Geral' },
+    { to: '/admin/alunos', label: 'Alunos e Matrículas' },
+    { to: '/admin/turmas', label: 'Turmas e Ofertas' },
+    { to: '/admin/vinculos', label: 'Usuários e Vínculos' },
   ],
   professor: [
-    { to: '/professor', label: 'Painel do Professor' },
+    { to: '/professor', label: 'Minhas Turmas' },
+    { to: '/professor/chamada', label: 'Registrar Frequência' },
+    { to: '/professor/ocorrencias', label: 'Ocorrências' },
+    { to: '/professor/mensagens', label: 'Mensagens' },
   ],
   responsavel: [
-    { to: '/responsavel', label: 'Acompanhamento Familiar' },
+    { to: '/responsavel', label: 'Frequência' },
+    { to: '/responsavel/ocorrencias', label: 'Ocorrências' },
+    { to: '/responsavel/mensagens', label: 'Mensagens' },
   ],
 }
 
